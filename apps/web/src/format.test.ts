@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareBySeverity, formatAge, formatLatency } from './format'
+import { compareBySeverity, formatAge, formatInterval, formatLatency } from './format'
 import type { HealthState } from './types'
 
 describe('formatAge', () => {
@@ -12,6 +12,18 @@ describe('formatAge', () => {
     [172_800, '2d ago'],
   ])('formats %p as %p', (seconds, expected) => {
     expect(formatAge(seconds)).toBe(expected)
+  })
+})
+
+describe('formatInterval', () => {
+  it.each([
+    [30, '30s'],
+    [90, '90s'],
+    [300, '5m'],
+    [900, '15m'],
+    [7200, '2h'],
+  ])('formats %p as %p', (seconds, expected) => {
+    expect(formatInterval(seconds)).toBe(expected)
   })
 })
 

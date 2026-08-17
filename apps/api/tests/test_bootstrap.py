@@ -27,5 +27,6 @@ def test_demo_data_covers_several_health_states(seeded: int, client: TestClient)
     assert states == {
         "ingest-worker": "healthy",
         "nightly-summariser": "degraded",
+        "payments-router": "critical",
         "legacy-crawler": "offline",
     }

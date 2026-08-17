@@ -18,6 +18,13 @@ export function formatAge(seconds: number | null): string {
   return `${Math.floor(seconds / 86_400)}d ago`
 }
 
+/** Heartbeat intervals are configured in seconds but usually read as minutes. */
+export function formatInterval(seconds: number): string {
+  if (seconds >= 3600 && seconds % 3600 === 0) return `${seconds / 3600}h`
+  if (seconds >= 60 && seconds % 60 === 0) return `${seconds / 60}m`
+  return `${seconds}s`
+}
+
 export function formatLatency(latencyMs: number | null | undefined): string {
   if (latencyMs === null || latencyMs === undefined) return '—'
   return latencyMs >= 1000 ? `${(latencyMs / 1000).toFixed(2)}s` : `${latencyMs.toFixed(1)}ms`

@@ -1,4 +1,4 @@
-import { formatAge, formatLatency } from '../format'
+import { formatAge, formatInterval, formatLatency } from '../format'
 import type { Agent, PulseStatus } from '../types'
 import { StatePill } from './StatePill'
 
@@ -22,7 +22,7 @@ export function AgentCard({ agent, busy = false, onPulse, onDelete }: Props) {
         <div>
           <h3>{agent.name}</h3>
           <p className="card__kind">
-            {agent.kind} · every {agent.heartbeat_interval_seconds}s
+            {agent.kind} · every {formatInterval(agent.heartbeat_interval_seconds)}
           </p>
         </div>
         <StatePill state={agent.state} />
